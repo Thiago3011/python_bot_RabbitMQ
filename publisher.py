@@ -20,10 +20,9 @@ class RabbitMQPublisher:
                 password=self.__password
             )
         )
-
         channel = pika.BlockingConnection(connection_parameters).channel()
         return channel
-    
+
     def send_message(self, body: dict):
         self.__channel.basic_publish(
             exchange=self.__exchange,
@@ -33,6 +32,6 @@ class RabbitMQPublisher:
                 delivery_mode=2
             )
         )
-    
+
 rabbit_mq_publisher = RabbitMQPublisher()
-rabbit_mq_publisher.send_message({ "msg": "Estou no Publisher"})
+rabbit_mq_publisher.send_message({ "msg": "Finalizei o modulo RabbitMQ em Python" })
